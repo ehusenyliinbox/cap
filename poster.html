@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çap Qəbul — Stolüstü QR Afişa</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #0f172a;
+    }
+
+    .controls {
+      max-width: 720px;
+      margin: 0 auto 20px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .controls h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .btn-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: #1d4ed8;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .poster {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 4px solid #1d4ed8;
+      padding: 34px 30px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    .shop-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .poster h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .poster-sub {
+      margin: 8px 0 20px;
+      font-size: 17px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .qr-frame {
+      display: inline-block;
+      padding: 16px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .direct-box {
+      background: #f8fafc;
+      border: 2px dashed #1d4ed8;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 0 auto 22px;
+      max-width: 560px;
+    }
+
+    .direct-label {
+      font-size: 14px;
+      color: #475569;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .direct-url {
+      font-size: 22px;
+      font-weight: 900;
+      color: #1d4ed8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .step {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .poster-footer {
+      font-size: 13px;
+      color: #475569;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 14px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .controls {
+        display: none !important;
+      }
+      .poster {
+        box-shadow: none;
+        max-width: 100%;
+        margin: 0;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="controls">
+    <h2>Stolüstü QR Afişası Hazırlayıcı</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="inputShop">Mağaza adı</label>
+        <input id="inputShop" type="text" />
+      </div>
+      <div class="field">
+        <label for="inputUrl">Sabit veb ünvan (QR içindəki link)</label>
+        <input id="inputUrl" type="text" placeholder="https://cap-qebul.pages.dev" />
+      </div>
+      <div class="field">
+        <label for="inputPhone">Əlavə əlaqə / WhatsApp (istəyə bağlı)</label>
+        <input id="inputPhone" type="text" placeholder="Məs: 050 000 00 00" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button id="printBtn" type="button" class="btn btn-primary">Afişanı Çap Et (PDF / Printer)</button>
+      <a href="index.html" class="btn btn-secondary">← Yükləmə Səhifəsinə Qayıt</a>
+    </div>
+  </section>
+
+  <article class="poster">
+    <div id="posterShop" class="shop-badge">Çap Mərkəzi</div>
+    <h1>FAYL GÖNDƏR (Wİ-Fİ LAZIM DEYİL)</h1>
+    <p class="poster-sub">Mobil internetinizlə QR-kodu oxudub PDF, şəkil və ya sənəd göndərin</p>
+
+    <div id="qrBox" class="qr-frame"></div>
+
+    <div class="direct-box">
+      <div class="direct-label">Kameranız QR oxumursa, brauzerdə bu ünvanı yazın:</div>
+      <div id="posterUrl" class="direct-url">https://cap-qebul.pages.dev</div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Kodu oxudun</div>
+        <div class="step-desc">Telefon kamerası ilə QR-kodu açın və ya yuxarıdakı linki yazın.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Faylı seçin</div>
+        <div class="step-desc">PDF, JPG, PNG, Word və ya Excel faylını seçib adınızı/qeydinizi yazın.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Göndərin</div>
+        <div class="step-desc">Çıxan təsdiq kodunu operatora söyləyin — fayl dərhal çap masasına düşür.</div>
+      </div>
+    </div>
+
+    <div class="poster-footer">
+      <strong>Məxfilik təminatı:</strong> Fayllarınızı yalnız operator görür və sistemdən 3 gün sonra avtomatik silinir.
+      <span id="posterPhoneWrap" style="display:none;"> • Kömək: <strong id="posterPhone"></strong></span>
+    </div>
+  </article>
+
+  <script src="config.js"></script>
+  <script src="qrcode.js"></script>
+  <script>
+    (function () {
+      const cfg = window.CAP_CONFIG || {};
+      const inputShop = document.getElementById("inputShop");
+      const inputUrl = document.getElementById("inputUrl");
+      const inputPhone = document.getElementById("inputPhone");
+
+      const posterShop = document.getElementById("posterShop");
+      const posterUrl = document.getElementById("posterUrl");
+      const posterPhoneWrap = document.getElementById("posterPhoneWrap");
+      const posterPhone = document.getElementById("posterPhone");
+      const qrBox = document.getElementById("qrBox");
+
+      const defaultUrl = (window.location.protocol === "http:" || window.location.protocol === "https:")
+        ? new URL("./", window.location.href).href
+        : ("https://" + (cfg.SHORT_DISPLAY_URL || "ehusenyliinbox.github.io/cap") + "/");
+
+      inputShop.value = cfg.SHOP_NAME || "Çap Mərkəzi";
+      inputUrl.value = defaultUrl;
+      inputPhone.value = cfg.SUPPORT_PHONE || "";
+
+      function refreshPoster() {
+        const shop = inputShop.value.trim() || "Çap Mərkəzi";
+        let url = inputUrl.value.trim() || "https://cap-qebul.pages.dev";
+        if (!/^https?:\/\//i.test(url)) {
+          url = "https://" + url;
+        }
+        const phone = inputPhone.value.trim();
+
+        posterShop.textContent = shop;
+        posterUrl.textContent = url.replace(/^https?:\/\//i, "");
+
+        if (phone) {
+          posterPhone.textContent = phone;
+          posterPhoneWrap.style.display = "inline";
+        } else {
+          posterPhoneWrap.style.display = "none";
+        }
+
+        try {
+          qrBox.innerHTML = window.SimpleQR.renderToSvg(url, 280);
+        } catch (err) {
+          qrBox.innerHTML = "<p style='color:#b91c1c;padding:20px;'>" + err.message + "</p>";
+        }
+      }
+
+      inputShop.addEventListener("input", refreshPoster);
+      inputUrl.addEventListener("input", refreshPoster);
+      inputPhone.addEventListener("input", refreshPoster);
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+      refreshPoster();
+    })();
+  </script>
+</body>
+</html>

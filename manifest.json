@@ -1,0 +1,10 @@
+{
+  "name": "Çap Qəbul — Sürətli Fayl Göndərmə",
+  "short_name": "Çap Qəbul",
+  "description": "Wi-Fi-a qoşulmadan mobil internetlə çap üçün fayl göndərin",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#1d4ed8",
+  "lang": "az"
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Çap Qəbul — Sürətli Fayl Göndərmə</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge-pill">Wi-Fi tələb olunmur • Mobil internetlə işləyir</div>
+      <h1 id="shopTitle">Çap Mərkəzi</h1>
+      <p>Çap üçün fayllarınızı seçin — dərhal əməkdaşın kompüterinə düşəcək.</p>
+    </header>
+
+    <div id="configWarning" class="alert alert-warning hidden">
+      <strong>Quraşdırma tamamlanmayıb:</strong> <code>web/config.js</code> faylında
+      <code>SUPABASE_URL</code> və <code>SUPABASE_ANON_KEY</code> dəyərlərini təyin edin.
+    </div>
+
+    <div id="errorAlert" class="alert alert-danger hidden" role="alert"></div>
+
+    <!-- Yükləmə Formu -->
+    <section id="uploadSection" class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Fayl seçin və ya buraya buraxın">
+        <div class="dropzone-icon">+</div>
+        <div class="dropzone-title">Fayl seçmək üçün toxunun</div>
+        <div class="dropzone-sub">və ya faylları buraya sürüşdürüb buraxın</div>
+      </div>
+      <input id="fileInput" type="file" multiple class="hidden" />
+
+      <div id="limitsInfo" class="limits-info"></div>
+
+      <ul id="fileList" class="file-list hidden"></ul>
+      <div id="filesSummary" class="files-summary hidden">
+        <span id="filesCountText"></span>
+        <span id="filesTotalSizeText"></span>
+      </div>
+
+      <div class="field">
+        <label for="customerName">Adınız və ya telefon nömrəniz (istəyə bağlı)</label>
+        <input
+          id="customerName"
+          class="input"
+          type="text"
+          maxlength="80"
+          placeholder="Məs: Elvin / 050 123 45 67"
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="field">
+        <label for="printNote">Çap qeydi (istəyə bağlı)</label>
+        <textarea
+          id="printNote"
+          class="textarea"
+          maxlength="300"
+          placeholder="Məs: Rəngli, 2 nüsxə, A4, ikiüzlü çap edilsin..."
+        ></textarea>
+        <div class="chips" aria-label="Hazır qeyd düymələri">
+          <button type="button" class="chip" data-note="Rəngli">Rəngli</button>
+          <button type="button" class="chip" data-note="Ağ-qara">Ağ-qara</button>
+          <button type="button" class="chip" data-note="2 nüsxə">2 nüsxə</button>
+          <button type="button" class="chip" data-note="İkiüzlü">İkiüzlü</button>
+          <button type="button" class="chip" data-note="A4">A4</button>
+        </div>
+      </div>
+
+      <div id="progressBox" class="progress-box hidden">
+        <div class="progress-header">
+          <span id="progressLabel">Göndərilir...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <button id="submitBtn" type="button" class="btn btn-primary" disabled>
+        Göndər
+      </button>
+
+      <p class="privacy-note">
+        Məxfilik: Yüklənən faylları yalnız mağaza operatoru görür və fayllar buluddan maksimum 3 gün sonra avtomatik silinir.
+      </p>
+    </section>
+
+    <!-- Uğurlu Göndəriş Kartı -->
+    <section id="successSection" class="card success-card hidden" aria-live="polite">
+      <div class="success-icon">✓</div>
+      <h2>Fayllar uğurla göndərildi!</h2>
+      <p>Operatora aşağıdakı təsdiq kodunu söyləyin:</p>
+
+      <div class="code-box">
+        <div class="code-label">Sifariş kodu</div>
+        <div id="successCode" class="code-value">----</div>
+      </div>
+
+      <p id="successDetails"></p>
+      <p class="privacy-note">Fayllar 3 gün sonra buluddan avtomatik silinəcək.</p>
+
+      <button id="resetBtn" type="button" class="btn btn-primary">
+        Yeni fayl göndər
+      </button>
+    </section>
+
+    <!-- QR Oxuda Bilməyənlər Üçün Alternativ Yollar -->
+    <section class="card alt-card">
+      <h2>QR oxuda bilmirsiniz? Sürətli alternativlər</h2>
+      <p>Kameranız QR-kod oxumursa, telefonunuzun brauzerində (Chrome / Safari) birbaşa bu sabit ünvanı açın:</p>
+
+      <div class="url-box">
+        <span id="directUrlText"></span>
+      </div>
+
+      <div class="action-row">
+        <button id="copyUrlBtn" type="button" class="btn btn-secondary">Linki Kopyala</button>
+        <button id="shareUrlBtn" type="button" class="btn btn-secondary hidden">Paylaş</button>
+        <button id="installAppBtn" type="button" class="btn btn-secondary hidden">Ana Ekrana Əlavə Et</button>
+      </div>
+
+      <ul>
+        <li><strong>Əlfəcin / Qısa yol:</strong> Tez-tez çap edirsinizsə, brauzer menyusundan <em>"Ana ekrana əlavə et"</em> (Add to Home Screen) seçin — növbəti dəfə QR lazım olmayacaq.</li>
+        <li><strong>Qısa keçid yolları:</strong> Ünvanın sonuna <code>/cap</code> və ya <code>/go</code> yazsanız da eyni səhifə açılır.</li>
+        <li id="supportPhoneItem" class="hidden"><strong>Kömək üçün əlaqə:</strong> <span id="supportPhoneText"></span></li>
+      </ul>
+    </section>
+
+    <footer class="footer-links">
+      Mağaza sahibi üçün: <a href="poster.html">Çap edilə bilən QR Afişası yarat</a>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
