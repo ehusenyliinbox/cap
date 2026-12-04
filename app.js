@@ -21,6 +21,7 @@
     successSection: document.getElementById("successSection"),
     dropzone: document.getElementById("dropzone"),
     fileInput: document.getElementById("fileInput"),
+    photoInput: document.getElementById("photoInput"),
     limitsInfo: document.getElementById("limitsInfo"),
     fileList: document.getElementById("fileList"),
     filesSummary: document.getElementById("filesSummary"),
@@ -347,7 +348,6 @@
     }
 
     el.limitsInfo.textContent = `İcazə verilən formatlar: ${ALLOWED_EXTENSIONS.join(", ")} • Maksimum ölçü: ${MAX_FILE_SIZE_MB} MB`;
-    el.fileInput.setAttribute("accept", ALLOWED_EXTENSIONS.join(","));
 
     const directUrl = (window.location.protocol === "http:" || window.location.protocol === "https:")
       ? new URL("./", window.location.href).href
@@ -371,7 +371,6 @@
     }
 
     // Dropzone & File input
-    el.dropzone.addEventListener("click", () => el.fileInput.click());
     el.dropzone.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -383,6 +382,13 @@
       addFiles(e.target.files);
       el.fileInput.value = "";
     });
+
+    if (el.photoInput) {
+      el.photoInput.addEventListener("change", (e) => {
+        addFiles(e.target.files);
+        el.photoInput.value = "";
+      });
+    }
 
     el.dropzone.addEventListener("dragover", (e) => {
       e.preventDefault();

@@ -25,12 +25,17 @@
 
     <!-- Yükləmə Formu -->
     <section id="uploadSection" class="card">
-      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Fayl seçin və ya buraya buraxın">
+      <label id="dropzone" for="fileInput" class="dropzone" tabindex="0" aria-label="Fayl və ya sənəd seçin">
         <div class="dropzone-icon">+</div>
-        <div class="dropzone-title">Fayl seçmək üçün toxunun</div>
-        <div class="dropzone-sub">və ya faylları buraya sürüşdürüb buraxın</div>
+        <div class="dropzone-title">Fayl / Sənəd seçmək üçün toxunun</div>
+        <div class="dropzone-sub">PDF, Word, Excel və ya şəkil (sürüşdürüb də buraxa bilərsiniz)</div>
+      </label>
+      <input id="fileInput" type="file" multiple class="sr-only" />
+      <input id="photoInput" type="file" multiple accept="image/*" class="sr-only" />
+
+      <div class="picker-actions">
+        <label for="photoInput" class="btn btn-secondary picker-photo-btn">Qalereyadan şəkil seç</label>
       </div>
-      <input id="fileInput" type="file" multiple class="hidden" />
 
       <div id="limitsInfo" class="limits-info"></div>
 
